@@ -10,7 +10,12 @@ from pydantic import BaseModel
 
 from backend import run_travel_agent
 
+# This is to allow nested elvent loops for async calls in FastAPI
+import nest_asyncio
+nest_asyncio.apply()
+
 BASE_DIR = Path(__file__).resolve().parent
+
 
 app = FastAPI(
     title="TripMate AI",
